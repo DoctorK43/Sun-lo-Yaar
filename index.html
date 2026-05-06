@@ -1,160 +1,147 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>🙂</title>
+  <title>☕</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Premium Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
     body {
       margin: 0;
       font-family: 'Inter', sans-serif;
-      text-align: center;
-      background: linear-gradient(135deg, #f8cdda, #fbd3e9);
+      background: #1e1b18;
+      color: #e8e2dc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
       overflow: hidden;
     }
 
-    .container {
+    .card {
+      background: #2a2623;
+      padding: 30px 25px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 350px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      text-align: center;
       position: relative;
       z-index: 2;
-      padding: 30px;
     }
 
     h1 {
       font-family: 'Playfair Display', serif;
-      font-weight: 600;
-      color: #2d2d2d;
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #f2e9e4;
     }
 
     p {
-      color: #555;
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.7;
-      max-width: 320px;
-      margin: auto;
+      color: #d6ccc2;
+      min-height: 60px;
     }
 
-    img {
-      width: 260px;
-      border-radius: 20px;
-      margin-top: 25px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-      transition: 0.6s;
-    }
-
-    .btn {
-      margin-top: 25px;
-      padding: 10px 28px;
-      background: #ff7aa2;
-      color: white;
-      border-radius: 30px;
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
       border: none;
+      background: #a47148;
+      color: white;
+      border-radius: 20px;
       cursor: pointer;
       transition: 0.3s;
     }
 
-    .btn:hover {
-      background: #ff5c8a;
+    button:hover {
+      background: #c08a5d;
     }
 
-    /* Floating elements */
-    .float {
+    /* floating dots */
+    .dot {
       position: fixed;
-      bottom: -10px;
-      font-size: 18px;
-      animation: floatUp linear infinite;
-      opacity: 0.6;
+      width: 6px;
+      height: 6px;
+      background: #c08a5d;
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: float 10s linear infinite;
     }
 
-    @keyframes floatUp {
-      from { transform: translateY(0); }
-      to { transform: translateY(-110vh); }
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
     }
 
-    .fade {
-      animation: fade 0.6s;
+    /* typing effect */
+    .typing {
+      border-right: 2px solid #c08a5d;
+      display: inline-block;
+      padding-right: 5px;
+      animation: blink 1s infinite;
     }
 
-    @keyframes fade {
-      from {opacity: 0.2;}
-      to {opacity: 1;}
+    @keyframes blink {
+      50% { border-color: transparent; }
     }
   </style>
 </head>
 
 <body>
 
-<div class="container">
-  <h1>Hmm 🙂</h1>
-
-  <p>
-    You know… conversations are supposed to be two-sided.<br>
-    Just saying 😌
-  </p>
-
-  <img id="pic" src="https://i.ibb.co/m533FYJW/1.jpg">
-
-  <p id="text">
-    I feel like I’m running out of questions here 😭
-  </p>
-
-  <button class="btn" onclick="next()">Next →</button>
+<div class="card">
+  <h1>hmm ☕</h1>
+  <p id="text" class="typing"></p>
+  <button onclick="next()">next →</button>
 </div>
 
 <script>
-  let images = [
-    "https://i.ibb.co/m533FYJW/1.jpg",
-    "https://i.ibb.co/xcLWM8B/2.jpg",
-    "https://i.ibb.co/G4B28BwG/3.jpg",
-    "https://i.ibb.co/QvS0131d/4.jpg",
-    "https://i.ibb.co/B57Z5HZJ/5.jpg",
-    "https://i.ibb.co/m5kZZNnC/6.jpg"
-  ];
-
-  let texts = [
-    "I feel like I’m running out of questions here 😭",
-    "At this point, I might need a questionnaire from you 📄",
-    "You could, you know… talk about yourself too 😌",
-    "I promise I won’t interrupt… much 😄",
-    "There has to be more to you than short replies 🤔",
-    "I’m starting to think I’m interviewing you 😭"
+  const texts = [
+    "i think i’ve officially run out of topics 😭",
+    "like… my brain is just blank at this point ☁️",
+    "i might need help from your side now 😌",
+    "pretty sure i’ve used all my conversation skills already",
+    "this is where you’re supposed to save the conversation 😄",
+    "i’m just here… waiting for a new topic to appear magically ✨",
+    "or you could just tell me something about yourself 👀",
+    "that would make things easier for me honestly 🙂"
   ];
 
   let i = 0;
+  let charIndex = 0;
+
+  function typeText() {
+    const el = document.getElementById("text");
+    if (charIndex < texts[i].length) {
+      el.innerHTML += texts[i].charAt(charIndex);
+      charIndex++;
+      setTimeout(typeText, 30);
+    }
+  }
 
   function next() {
-    i = (i + 1) % images.length;
-
-    let img = document.getElementById("pic");
-    let txt = document.getElementById("text");
-
-    img.classList.remove("fade");
-    void img.offsetWidth;
-    img.classList.add("fade");
-
-    img.src = images[i];
-    txt.innerText = texts[i];
+    i = (i + 1) % texts.length;
+    charIndex = 0;
+    document.getElementById("text").innerHTML = "";
+    typeText();
   }
 
-  // Floating elements
-  function createFloat() {
-    let el = document.createElement("div");
-    el.classList.add("float");
+  typeText();
 
-    let items = ["😌","✨","🤔","💭","😄"];
-    el.innerText = items[Math.floor(Math.random()*items.length)];
-
-    el.style.left = Math.random() * 100 + "vw";
-    el.style.animationDuration = (6 + Math.random()*6) + "s";
-
-    document.body.appendChild(el);
-
-    setTimeout(() => el.remove(), 12000);
+  function createDot() {
+    let dot = document.createElement("div");
+    dot.classList.add("dot");
+    dot.style.left = Math.random() * 100 + "vw";
+    dot.style.animationDuration = (6 + Math.random()*6) + "s";
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 12000);
   }
 
-  setInterval(createFloat, 800);
+  setInterval(createDot, 800);
 </script>
 
 </body>
